@@ -30,9 +30,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/stoewer/go-strcase"
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
-	"github.com/stoewer/go-strcase"
 
 	"github.com/googlecodelabs/tools/claat/nodes"
 	"github.com/googlecodelabs/tools/claat/parser"
@@ -774,15 +774,10 @@ func image(ds *docState) nodes.Node {
 			return nil
 		}
 		// For iframe, make sure URL ends in allowlisted domain.
-		ok := false
 		for _, domain := range nodes.IframeAllowlist {
 			if strings.HasSuffix(u.Hostname(), domain) {
-				ok = true
-				break
+				return iframe(ds)
 			}
-		}
-		if ok {
-			return iframe(ds)
 		}
 	}
 	s := nodeAttr(ds.cur, "src")
