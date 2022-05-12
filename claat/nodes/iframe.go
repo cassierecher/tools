@@ -2,18 +2,18 @@ package nodes
 
 // iframe allowlist - set of domains allow to embed iframes in a codelab.
 // TODO make this configurable somehow
-var IframeAllowlist = []string{
-	"carto.com",
-	"codepen.io",
-	"dartlang.org",
-	"dartpad.dev",
-	"github.com",
-	"glitch.com",
-	"google.com",
-	"google.dev",
-	"observablehq.com",
-	"repl.it",
-	"web.dev",
+var IframeAllowlist = map[string]bool{
+	"carto.com":        true,
+	"codepen.io":       true,
+	"dartlang.org":     true,
+	"dartpad.dev":      true,
+	"github.com":       true,
+	"glitch.com":       true,
+	"google.com":       true,
+	"google.dev":       true,
+	"observablehq.com": true,
+	"repl.it":          true,
+	"web.dev":          true,
 }
 
 // NewIframeNode creates a new embedded iframe.

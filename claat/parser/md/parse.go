@@ -774,7 +774,7 @@ func image(ds *docState) nodes.Node {
 			return nil
 		}
 		// For iframe, make sure URL ends in allowlisted domain.
-		for _, domain := range nodes.IframeAllowlist {
+		for domain, _ := range nodes.IframeAllowlist {
 			if strings.HasSuffix(u.Hostname(), domain) {
 				return iframe(ds)
 			}
